@@ -228,3 +228,55 @@ function showToast(message) {
     toast.classList.remove('show');
   }, 4000);
 }
+
+// ==========================================
+// ПРАКТИКА 15: JavaScript basics
+// ==========================================
+console.log('Файл main.js подключён');
+console.table(product);
+
+// 1. Форматирование цены
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+// 2. Расчёт размера скидки
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+// 3. Расчёт итоговой цены
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+// 4. Определение статуса товара
+function getProductStatus(product) {
+  if (product.isAvailable) {
+    return 'В наличии';
+  }
+  return 'Нет в наличии';
+}
+
+// 5. Краткое описание товара
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+const productSummary = createProductSummary(product);
+console.log(productSummary);
+
+// Безопасный вывод на страницу через textContent
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+
+if (messageElement) {
+  messageElement.textContent = 'JavaScript подключён корректно.';
+}
+
+if (productOutputElement) {
+  productOutputElement.textContent = productSummary;
+}

@@ -7,6 +7,8 @@
   <title>Каталог — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
 
 </head>
 <body>
@@ -61,14 +63,25 @@
       <section class="catalog-products">
         <h2 class="section__title">Список товаров</h2>
         <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <img class="product-card__img" src="images/product-1.svg" alt="Учебный товар 1: синяя коробка" width="600" height="400" loading="lazy">
-            <span class="product-card__badge">Хит</span>
-            <h3 class="product-card__title">Товар 1</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">1000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+         <article class="product-card product-card--featured">
+  <img
+    class="product-card__img"
+    src="images/headphones.jpg"
+    srcset="images/headphones.jpg 600w"
+    sizes="(max-width: 639px) 100vw,
+           (max-width: 1023px) 50vw,
+           33vw"
+    alt="Беспроводные наушники AeroSound X1"
+    width="600"
+    height="400"
+    loading="lazy"
+  >
+  <span class="product-card__badge">Хит</span>
+  <h3 class="product-card__title">Беспроводные наушники AeroSound X1</h3>
+  <p class="product-card__description">Bluetooth 5.3, до 30 часов работы без подзарядки.</p>
+  <p class="product-card__price">4 990 руб.</p>
+  <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+</article>
           <article class="product-card product-card--new">
             <img class="product-card__img" src="images/product-2.svg" alt="Учебный товар 2: зелёная коробка" width="600" height="400" loading="lazy">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
