@@ -86,9 +86,11 @@ export function Collection({ saved, toggle, favorites }) {
         <label>
           Серия
           <select value={series} onChange={(e) => setSeries(e.target.value)}>
-            {["Все", "Геометрия", "Ритм"].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
+            {["Все", ...new Set(products.map((product) => product.series))].map(
+              (v) => (
+                <option key={v}>{v}</option>
+              ),
+            )}
           </select>
         </label>
         <label>

@@ -2,7 +2,7 @@ export const titles = {
   index: "Главная",
   catalog: "Каталог",
   product: "Постер",
-  order: "Заявка",
+  order: "Оформление заявки",
   contacts: "Контакты",
   favorites: "Избранное",
   studio: "Студия",

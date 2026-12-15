@@ -805,13 +805,14 @@ footer {
 [data-theme="dark"] .arc-stage {
   background-color: #414f3e;
 }
-[data-theme="dark"] :is(.room,.gallery) {
+[data-theme="dark"] :is(.room, .gallery) {
   background-image: linear-gradient(120deg, #fff1, #0002);
 }
 [data-theme="dark"] :focus-visible {
   outline-color: #ffbd96;
 }
-.actions, .theme-toggle {
+.actions,
+.theme-toggle {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -823,14 +824,18 @@ footer {
   border-radius: 50%;
   border: 1px solid var(--line);
   background: transparent;
-  font: 24px/1 Arial, sans-serif;
+  font:
+    24px/1 Arial,
+    sans-serif;
 }
 .theme-toggle:hover {
   border-color: currentColor;
   color: var(--red);
 }
 @media (max-width: 760px) {
-  .bar { flex-wrap: wrap; }
+  .bar {
+    flex-wrap: wrap;
+  }
   .bar nav {
     order: 3;
     width: 100%;
@@ -839,35 +844,349 @@ footer {
   }
 }
 @media (max-width: 370px) {
-  .fav-link span { display: none; }
+  .fav-link span {
+    display: none;
+  }
 }
 @keyframes rise {
-  from { opacity: 0; translate: 0 12px; }
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
 }
 @keyframes swap {
-  from { opacity: 0; scale: .94; rotate: -3deg; }
+  from {
+    opacity: 0;
+    scale: 0.94;
+    rotate: -3deg;
+  }
 }
 @keyframes turn {
-  from { opacity: .35; rotate: -55deg; }
+  from {
+    opacity: 0.35;
+    rotate: -55deg;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root, header, .hero-copy, .order > div, input, select, textarea,
-  .gallery, .room, .stage, .cover-art, .arrows button, .heart, .button {
-    transition: background-color .28s, color .25s, border-color .25s, scale .2s;
+  :root,
+  header,
+  .hero-copy,
+  .order > div,
+  input,
+  select,
+  textarea,
+  .gallery,
+  .room,
+  .stage,
+  .cover-art,
+  .arrows button,
+  .heart,
+  .button {
+    transition:
+      background-color 0.28s,
+      color 0.25s,
+      border-color 0.25s,
+      scale 0.2s;
   }
-  main > section:first-child, .scroll-top {
-    animation: rise .35s ease-out;
+  main > section:first-child,
+  .scroll-top {
+    animation: rise 0.35s ease-out;
   }
-  .framed { animation: swap .42s ease-out; }
-  .theme-toggle span { animation: turn .3s ease-out; }
-  .card { animation: rise .4s ease-out backwards; }
-  .card:nth-child(2) { animation-delay: .07s; }
-  .card:nth-child(3) { animation-delay: .14s; }
-  .card .print { transition: scale .35s, rotate .35s; }
-  .heart[aria-pressed="true"] { animation: swap .28s ease-out; }
+  .framed {
+    animation: swap 0.42s ease-out;
+  }
+  .theme-toggle span {
+    animation: turn 0.3s ease-out;
+  }
+  .card {
+    animation: rise 0.4s ease-out backwards;
+  }
+  .card:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .card:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .card .print {
+    transition:
+      scale 0.35s,
+      rotate 0.35s;
+  }
+  .heart[aria-pressed="true"] {
+    animation: swap 0.28s ease-out;
+  }
   @media (hover: hover) {
-    .stage > a:hover .print { scale: 1.055; rotate: -2deg; }
-    .arrows button:hover, .heart:hover { scale: 1.1; }
+    .stage > a:hover .print {
+      scale: 1.055;
+      rotate: -2deg;
+    }
+    .arrows button:hover,
+    .heart:hover {
+      scale: 1.1;
+    }
   }
-  .button:active, .heart:active { scale: .95; }
+  .button:active,
+  .heart:active {
+    scale: 0.95;
+  }
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: 8px;
+  color: var(--muted);
+}
+.breadcrumbs [aria-current] {
+  color: var(--ink);
+  text-decoration: none;
+}
+.breadcrumbs + section {
+  padding-top: 28px;
+}
+.breadcrumbs + section .detail {
+  margin-top: 0;
+}
+.address svg {
+  vertical-align: middle;
+  margin-right: 5px;
+  color: var(--red);
+}
+footer .address svg {
+  color: #ff967b;
+}
+.foot-grid .phone {
+  display: block;
+  font-size: 14px;
+  color: #e0e0d6;
+}
+.phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.foot-grid > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 365px) {
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breadcrumbs + section {
+    animation: rise 0.35s ease-out;
+  }
+}
+
+/* Пейзажи */
+.dawn-stage {
+  background-color: #d6b19a;
+}
+.chip.dawn {
+  background: #ed8041;
+}
+.print.dawn {
+  background: #ffe5bd;
+}
+.dawn .motif {
+  background:
+    radial-gradient(ellipse 85% 50% at 92% 102%, #63352f 99%, transparent 100%),
+    radial-gradient(ellipse 84% 61% at 5% 105%, #b85137 99%, transparent 100%),
+    radial-gradient(circle at 54% 46%, #ed8041 0 35%, transparent 35.5%);
+}
+.tide-stage {
+  background-color: #a1c8c1;
+}
+.chip.tide {
+  background: #007977;
+}
+.print.tide {
+  background: #dfefdf;
+}
+.tide .motif i {
+  inset: 0 40% 43% 12%;
+  background:
+    radial-gradient(circle at 65% 35%, #dfefdf 47%, transparent 48%), #153f4e;
+  border-radius: 50%;
+}
+.tide .motif b {
+  inset: 56% 0 0;
+  background:
+    repeating-linear-gradient(175deg, #007977 0 9%, transparent 9% 15%),
+    linear-gradient(transparent, #153f4e);
+}
+.dune-stage {
+  background-color: #cea788;
+}
+.chip.dune {
+  background: #ae452c;
+}
+.print.dune {
+  background: #f4cd94;
+}
+.dune .motif {
+  background:
+    radial-gradient(
+      ellipse 98% 73% at 100% 119%,
+      #733328 99%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 98% 84% at -5% 104%, #ae452c 99%, transparent 100%),
+    radial-gradient(
+      ellipse 96% 109% at 100% 110%,
+      #df872d 99%,
+      transparent 100%
+    );
+}
+
+/* Оптические этюды */
+.echo-stage {
+  background-color: #cfabae;
+}
+.chip.echo {
+  background: #9e2544;
+}
+.print.echo {
+  background: #f2c9c0;
+}
+.echo .motif {
+  background: repeating-radial-gradient(
+    circle at 10% 88%,
+    #9e2544 0 4cqw,
+    transparent 4cqw 8cqw
+  );
+}
+.block-stage {
+  background-color: #c5b495;
+}
+.chip.block {
+  background: #d69628;
+}
+.print.block {
+  background: #f4e6cd;
+}
+.print.block .motif {
+  background: repeating-conic-gradient(#d69628 0 25%, transparent 25% 50%) 0
+    0/33.333% 33.333%;
+}
+.print.block .motif i {
+  inset: 17% 23% 0;
+  border-radius: 50% 50% 0 0;
+  background: #252723;
+}
+.print.block .motif b {
+  inset: 48% 39% 0;
+  border-radius: 50% 50% 0 0;
+  background: #f4e6cd;
+}
+.pulse-stage {
+  background-color: #959fc9;
+}
+.chip.pulse {
+  background: #293b9a;
+}
+.print.pulse {
+  background: #293b9a;
+  color: #e3f188;
+}
+.pulse .motif {
+  border-radius: 50%;
+  background: repeating-conic-gradient(#e3f188 0 9deg, transparent 9deg 18deg);
+}
+
+/* Ботаника */
+.bloom-stage {
+  background-color: #b9a8c9;
+}
+.chip.bloom {
+  background: #7848a0;
+}
+.print.bloom {
+  background: #e8d6ed;
+}
+.bloom .motif i,
+.bloom .motif b {
+  inset: 0;
+  background:
+    radial-gradient(circle, #f9bc36 0 14%, transparent 15%),
+    radial-gradient(ellipse 15% 50%, #7848a0 99%, transparent 100%),
+    radial-gradient(ellipse 50% 15%, #7848a0 99%, transparent 100%);
+}
+.bloom .motif b {
+  rotate: 45deg;
+}
+.leaf-stage {
+  background-color: #c6b7ad;
+}
+.chip.leaf {
+  background: #174d3c;
+}
+.print.leaf {
+  background: #f5d2c8;
+}
+.leaf .motif {
+  background: linear-gradient(
+    90deg,
+    transparent 48%,
+    #174d3c 48% 51%,
+    transparent 51%
+  );
+}
+.leaf .motif i,
+.leaf .motif b {
+  inset: 18% 50% 18% 2%;
+  border-radius: 0 100%;
+  background: #174d3c;
+}
+.leaf .motif b {
+  inset: 0 2% 36% 50%;
+  border-radius: 100% 0;
+  background: #6c8853;
+}
+.bud-stage {
+  background-color: #dbb4a5;
+}
+.chip.bud {
+  background: #dd443b;
+}
+.print.bud {
+  background: #f9e9c9;
+}
+.bud .motif {
+  background: linear-gradient(
+    90deg,
+    transparent 48%,
+    #345541 48% 52%,
+    transparent 52%
+  );
+}
+.bud .motif i {
+  inset: 0 15% 40%;
+  border-radius: 0 0 50% 50%;
+  background: #dd443b;
+  clip-path: polygon(0 0, 28% 30%, 50% 0, 72% 30%, 100% 0, 100% 100%, 0 100%);
+}
+.bud .motif b {
+  inset: 65% 9% 0 50%;
+  background: #345541;
+  border-radius: 100% 0;
+}
+[data-theme="dark"] :is(.dawn-stage, .bud-stage, .dune-stage, .block-stage) {
+  background-color: #614738;
+}
+[data-theme="dark"] :is(.leaf-stage, .tide-stage) {
+  background-color: #304e46;
+}
+[data-theme="dark"] :is(.bloom-stage, .echo-stage, .pulse-stage) {
+  background-color: #4b405e;
 }

@@ -1,6 +1,6 @@
 import ThemeToggle from "./ThemeToggle";
 import { Editorial, FeaturePage } from "./Editorial";
-import { Footer, ScrollTop, mapURL } from "./Layout";
+import { Footer, ScrollTop, Address, Phone, Breadcrumbs } from "./Layout";
 import { href, route, titles } from "./routes";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -26,7 +26,8 @@ function Home({ saved, toggle }) {
             постера.
           </h1>
           <p>
-            Авторская графика для дома. Три этюда о цвете, ритме и геометрии.
+            Авторская графика для дома. 12 постеров в четырёх сериях — от
+            строгой геометрии до ботаники.
           </p>
           <a className="button" href={href("catalog")}>
             Смотреть каталог <span>↗</span>
@@ -38,7 +39,9 @@ function Home({ saved, toggle }) {
           </div>
           <div className="caption">
             <div aria-live="polite">
-              <small>ЭТЮД {p.year} / 03</small>
+              <small>
+                ЭТЮД {p.year} / {products.length}
+              </small>
               <strong>{p.name}</strong>
             </div>
             <div className="arrows">
@@ -62,11 +65,11 @@ function Home({ saved, toggle }) {
       </section>
       <section className="home-list">
         <div className="section-title">
-          <h2>Коллекция постеров</h2>
-          <a href={href("catalog")}>В каталог ↗</a>
+          <h2>Выбор студии</h2>
+          <a href={href("catalog")}>Все постеры ↗</a>
         </div>
         <div className="grid">
-          {products.map((product) => (
+          {products.slice(0, 6).map((product) => (
             <Card key={product.id} {...{ product, saved, toggle }} />
           ))}
         </div>
@@ -78,7 +81,6 @@ function Home({ saved, toggle }) {
 function Detail({ product }) {
   return (
     <section>
-      <a href={href("catalog")}>← Каталог</a>
       <div className="detail">
         <div className={"stage " + product.id + "-stage"}>
           <Print product={product} />
@@ -120,15 +122,13 @@ function Contacts() {
         <div>
           <dt>Адрес</dt>
           <dd>
-            <a href={mapURL} target="_blank" rel="noreferrer">
-              Москва, ул. Учебная, д. 1 ↗
-            </a>
+            <Address />
           </dd>
         </div>
         <div>
           <dt>Телефон</dt>
           <dd>
-            <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+            <Phone />
           </dd>
         </div>
         <div>
@@ -179,7 +179,10 @@ function App() {
     setSaved((list) =>
       list.includes(id) ? list.filter((item) => item !== id) : [...list, id],
     );
-  const p = products.find((item) => item.id === id);
+  const p =
+    page === "product" && !id
+      ? products[0]
+      : products.find((item) => item.id === id);
   useEffect(() => {
     document.title =
       (page === "product" && p
@@ -226,18 +229,19 @@ function App() {
             ))}
           </nav>
           <div className="actions">
-          <a
-            className="fav-link"
-            href={href("favorites")}
-            aria-label={"Избранное: " + saved.length}
-          >
-            ♡ <span>Избранное</span> ({saved.length})
-          </a>
-          <ThemeToggle/>
+            <a
+              className="fav-link"
+              href={href("favorites")}
+              aria-label={"Избранное: " + saved.length}
+            >
+              ♡ <span>Избранное</span> ({saved.length})
+            </a>
+            <ThemeToggle />
           </div>
         </div>
       </header>
       <main className="shell" key={page}>
+        {page !== "order" && <Breadcrumbs page={page} product={p} />}
         {screens[page] || (
           <section>
             <h1>Страница не найдена</h1>

@@ -41,8 +41,15 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button className="theme-toggle" aria-label={label} title={label} onClick={toggle}>
-      <span key={theme} aria-hidden="true">{dark ? "☀︎" : "☾"}</span>
+    <button
+      className="theme-toggle"
+      aria-label={label}
+      title={label}
+      onClick={toggle}
+    >
+      <span key={theme} aria-hidden="true">
+        {dark ? "☀︎" : "☾"}
+      </span>
     </button>
   );
 }
