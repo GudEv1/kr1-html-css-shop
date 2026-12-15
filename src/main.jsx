@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import { Editorial, FeaturePage } from "./Editorial";
 import { Footer, ScrollTop, mapURL } from "./Layout";
 import { href, route, titles } from "./routes";
@@ -32,7 +33,7 @@ function Home({ saved, toggle }) {
           </a>
         </div>
         <div className={"gallery " + p.id + "-stage"}>
-          <div className="framed">
+          <div className="framed" key={p.id}>
             <Print product={p} />
           </div>
           <div className="caption">
@@ -224,6 +225,7 @@ function App() {
               </a>
             ))}
           </nav>
+          <div className="actions">
           <a
             className="fav-link"
             href={href("favorites")}
@@ -231,9 +233,11 @@ function App() {
           >
             ♡ <span>Избранное</span> ({saved.length})
           </a>
+          <ThemeToggle/>
+          </div>
         </div>
       </header>
-      <main className="shell">
+      <main className="shell" key={page}>
         {screens[page] || (
           <section>
             <h1>Страница не найдена</h1>

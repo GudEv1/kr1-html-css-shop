@@ -191,7 +191,7 @@ export function Editorial({ page, initialId }) {
           </div>
         </div>
         <figure className={"room " + selected.id + "-stage"}>
-          <div className="framed">
+          <div className="framed" key={selected.id}>
             <Print product={selected} />
           </div>
           <figcaption>

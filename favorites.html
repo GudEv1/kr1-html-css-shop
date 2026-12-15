@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    const theme = localStorage.getItem("forma-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
+<style>
+  :root { background: #f8f7f2 }
+  :root[data-theme="dark"] { background: #191b19 }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { background: #191b19 }
+  }
+</style>
 <title>Избранное — Форма</title>
 <link rel="stylesheet" href="./assets/site.css">
 <script defer src="./assets/site.js"></script>

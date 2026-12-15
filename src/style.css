@@ -773,3 +773,101 @@ footer {
     width: 145px;
   }
 }
+
+/* Палитра интерфейса. Цвета печатных работ заданы отдельно. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #191b19;
+  --ink: #f6f2e9;
+  --line: #50534c;
+  --muted: #c1c3ba;
+  --red: #ff9076;
+}
+[data-theme="dark"] :is(.hero-copy, .order > div) {
+  background: #252823;
+}
+[data-theme="dark"] :is(input, select, textarea) {
+  background: #20231f;
+  border-color: #72756c;
+}
+[data-theme="dark"] .button {
+  color: #191b19;
+}
+[data-theme="dark"] .button:hover {
+  background: #ffd0be;
+}
+[data-theme="dark"] .orbit-stage {
+  background-color: #634b3e;
+}
+[data-theme="dark"] .wave-stage {
+  background-color: #34485c;
+}
+[data-theme="dark"] .arc-stage {
+  background-color: #414f3e;
+}
+[data-theme="dark"] :is(.room,.gallery) {
+  background-image: linear-gradient(120deg, #fff1, #0002);
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: #ffbd96;
+}
+.actions, .theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.theme-toggle {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  font: 24px/1 Arial, sans-serif;
+}
+.theme-toggle:hover {
+  border-color: currentColor;
+  color: var(--red);
+}
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; }
+  .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    padding: 6px 0;
+  }
+}
+@media (max-width: 370px) {
+  .fav-link span { display: none; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes swap {
+  from { opacity: 0; scale: .94; rotate: -3deg; }
+}
+@keyframes turn {
+  from { opacity: .35; rotate: -55deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root, header, .hero-copy, .order > div, input, select, textarea,
+  .gallery, .room, .stage, .cover-art, .arrows button, .heart, .button {
+    transition: background-color .28s, color .25s, border-color .25s, scale .2s;
+  }
+  main > section:first-child, .scroll-top {
+    animation: rise .35s ease-out;
+  }
+  .framed { animation: swap .42s ease-out; }
+  .theme-toggle span { animation: turn .3s ease-out; }
+  .card { animation: rise .4s ease-out backwards; }
+  .card:nth-child(2) { animation-delay: .07s; }
+  .card:nth-child(3) { animation-delay: .14s; }
+  .card .print { transition: scale .35s, rotate .35s; }
+  .heart[aria-pressed="true"] { animation: swap .28s ease-out; }
+  @media (hover: hover) {
+    .stage > a:hover .print { scale: 1.055; rotate: -2deg; }
+    .arrows button:hover, .heart:hover { scale: 1.1; }
+  }
+  .button:active, .heart:active { scale: .95; }
+}
